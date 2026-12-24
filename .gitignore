@@ -1,0 +1,38 @@
+
+# Ignore everything by default
+/*
+
+# Allow repository files
+!/.gitignore
+!/README.md
+
+# Allow wp-content
+!/wp-content/
+/wp-content/*
+
+# Allow only custom theme
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/aarogya-theme/
+
+# Allow only custom plugin
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/aarogya-core/
+
+# Ignore dependencies
+**/node_modules/
+**/vendor/
+
+# Ignore sensitive files
+**/.env
+**/.env.*
+**/wp-config.php
+**/*.sql
+**/*.log
+**/*.pem
+**/*.key
+
+# Ignore system files
+**/.DS_Store
+**/Thumbs.db
