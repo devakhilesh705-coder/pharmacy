@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const AAROGYA_MEDICINE_SCHEMA = '1';
+const AAROGYA_MEDICINE_SCHEMA = '2';
 
 /** Install once per site. Only mark complete after verifying required indexes. */
 function aarogya_install_medicines(): bool {
@@ -42,7 +42,12 @@ function aarogya_install_medicines(): bool {
 		"CREATE TABLE $inventory (
 			medicine_id bigint(20) unsigned NOT NULL,
 			quantity int(10) unsigned NOT NULL,
-			price_minor bigint(20) unsigned DEFAULT NULL,
+			batch varchar(100) NOT NULL DEFAULT '',
+            manufacturer varchar(191) NOT NULL DEFAULT '',
+            expiry date DEFAULT NULL,
+            mrp_minor bigint(20) unsigned DEFAULT NULL,
+            low_limit int(10) unsigned NOT NULL DEFAULT 10,
+            price_minor bigint(20) unsigned DEFAULT NULL,
 			updated_at_gmt datetime NOT NULL,
 			PRIMARY KEY  (medicine_id),
 			KEY quantity (quantity),
@@ -50,7 +55,27 @@ function aarogya_install_medicines(): bool {
 		) ENGINE=InnoDB $collation;"
 	);
 
-	$expected = array(
+	$published = $wpdb->prefix . 'aarogya_published';
+    dbDelta("CREATE TABLE $published (
+        medicine_id bigint(20) unsigned NOT NULL,
+        name varchar(191) NOT NULL,
+        generic_name varchar(191) NOT NULL,
+        strength varchar(100) NOT NULL,
+        dosage_form varchar(100) NOT NULL,
+        pack_size varchar(100) NOT NULL,
+        manufacturer varchar(191) NOT NULL,
+        available tinyint(1) NOT NULL,
+        expiry date NOT NULL,
+        price_minor bigint(20) unsigned DEFAULT NULL,
+        mrp_minor bigint(20) unsigned DEFAULT NULL,
+        PRIMARY KEY  (medicine_id),
+        KEY name (name)
+    ) ENGINE=InnoDB $collation;");
+    $columns = $wpdb->get_col("SHOW COLUMNS FROM $inventory");
+    if (array_diff(['batch','manufacturer','expiry','mrp_minor','low_limit'], $columns)) return false;
+
+    $expected = array(
+        $published => ['PRIMARY'=>'medicine_id','name'=>'name'],
 		$catalogue => array( 'PRIMARY' => 'id', 'sku' => 'sku', 'name' => 'name', 'generic_name' => 'generic_name' ),
 		$inventory => array( 'PRIMARY' => 'medicine_id', 'quantity' => 'quantity', 'updated_at_gmt' => 'updated_at_gmt' ),
 	);

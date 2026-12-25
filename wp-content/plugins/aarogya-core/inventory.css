@@ -1,0 +1,30 @@
+.ap-stock,.ap-inventory details,.ap-fields{background:white;border:1px solid #dfd4dd;padding:clamp(14px,2vw,30px);color:#382c40;margin:1rem 0;overflow-wrap:anywhere}
+.ap-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.ap-inventory summary{cursor:pointer;font-weight:600;color:#33213f}
+.ap-search{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin-bottom:20px}
+.ap-search label,.ap-fields label{display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}
+.ap-search label:first-child{flex:1 1 260px}
+.ap-search :is(input,select),.ap-fields input{width:100%;min-width:0;max-width:100%;border:1px solid #675b6b;border-radius:3px;background:white;padding:6px 10px;min-height:44px;color:#382c40}
+.ap-search .button{cursor:pointer;border:0;min-height:44px;padding:0 24px}
+.ap-search a{padding-block:9px}
+.ap-row{display:grid;align-items:center;gap:10px;border-top:1px solid #dfd4dd;padding:18px 0}
+.ap-row small,.ap-row b{display:block;font-size:.9em;line-height:1.6}
+.ap-row small{color:#675b6b}
+.ap-row .ap-warning{color:#992535}
+.ap-ok{color:#176044}
+.ap-row a{justify-self:start}
+@media(min-width:760px){.ap-row{grid-template-columns:2fr 1fr 1fr}.ap-inventory .ap-row{grid-template-columns:2fr 1fr 1fr auto}}
+main .ap-saving{display:inline-block;color:#176044;font-size:.88rem}
+main .ap-search label:has(input[type=number]){flex:1 1 100px}
+main .ap-search label:has(select){flex:1 1 155px}
+.ap-pager,.ap-pager nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ap-pager{border-top:1px solid #dfd4dd;padding-top:20px;gap:12px 20px;font-size:.94rem}
+.ap-pager>span+span{color:#675b6b}
+.ap-pager nav{margin-left:auto}
+.ap-pager .page-numbers{display:inline-grid;place-items:center;min-width:42px;min-height:42px;padding:0 10px;border:1px solid #dfd4dd}
+main .ap-pager a.page-numbers:not(.btn){text-decoration:none}
+.ap-pager .current{background:#33213f;color:white;border-color:#33213f}
+.ap-pager a:hover{background:#fbf7f0;border-color:#a64f32}
+.ap-pager .dots{border:none;min-width:0}
+@media(max-width:760px){.ap-pager nav{width:100%}.ap-pager .prev,.ap-pager .next{order:1}}
+@media(max-width:550px){main .ap-search label:has(select){flex-basis:100%}}

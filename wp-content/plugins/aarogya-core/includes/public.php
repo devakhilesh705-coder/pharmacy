@@ -36,6 +36,3 @@ add_shortcode('aarogya_contact',function () {
     $s=aarogya_get_settings();
     return '<div class="card"><h2>Visit our pharmacy</h2>'.aarogya_public_details([['Address',$s['address']],['Phone',$s['phone']],['Email',$s['email']],['Opening hours',$s['hours']]]).($s['map_url']?'<p><a class="btn secondary" href="'.esc_url($s['map_url'],['https']).'" target="_blank" rel="noopener noreferrer">Open location map</a></p>':'<p>Store map has not been configured.</p>').'</div>';
 });
-// Placeholders kept deliberately truthful until the inventory publication service is implemented.
-add_shortcode('aarogya_stock',fn()=>'<div class="note"><p>Medicine inventory has not yet been published. This feature will become available after inventory setup.</p></div>');
-add_shortcode('aarogya_prices',fn()=>'<div class="note"><p>No medicine prices have been published yet.</p></div>');

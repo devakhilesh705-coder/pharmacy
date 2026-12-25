@@ -8,8 +8,16 @@ add_action('after_setup_theme', function () {
     register_nav_menus(['primary' => __('Primary menu', 'aarogya')]);
 });
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('aarogya-theme', get_template_directory_uri() . '/assets/site.css', [], '0.1.0');
-    wp_enqueue_script('aarogya-navigation', get_template_directory_uri() . '/assets/navigation.js', [], '0.1.0', true);
+    $base = get_template_directory_uri() . '/assets/';
+    $path = get_template_directory() . '/assets/';
+    wp_enqueue_style('aarogya-theme', $base.'site.css', [], filemtime($path.'site.css'));
+    wp_enqueue_script('aarogya-navigation', $base.'navigation.js', [], filemtime($path.'navigation.js'), true);
+    if (is_file($path.'interactions.js')) {
+        wp_enqueue_script('aarogya-interactions', $base.'interactions.js', ['aarogya-navigation'], filemtime($path.'interactions.js'), ['strategy'=>'defer','in_footer'=>true]);
+    }
+    if (is_front_page() && is_file($path.'effects.js')) {
+        wp_enqueue_script('aarogya-effects', $base.'effects.js', ['aarogya-navigation'], filemtime($path.'effects.js'), ['strategy'=>'defer','in_footer'=>true]);
+    }
 });
 function aarogya_theme_settings(): array {
     return function_exists('aarogya_get_settings') ? aarogya_get_settings() : ['name' => get_bloginfo('name'), 'address'=>'', 'hours'=>'', 'city'=>''];
@@ -41,7 +49,7 @@ function aarogya_theme_brand(): void {
     <span><b><?php echo esc_html($s['name'] ?: get_bloginfo('name')); ?></b><small>PHARMACY &amp; WELLNESS</small></span></a>
 <?php }
 function aarogya_theme_nav(): void {
-    $items = [''=>'Home','about'=>'About','drug-licence'=>'Drug Licence','pharmacist'=>'Pharmacist','medicine-stock'=>'Medicine Stock','medicine-price-list'=>'Price List','contact'=>'Contact'];
+    $items = [''=>'Home','about'=>'About','drug-licence'=>'Drug Licence','pharmacist'=>'Pharmacist','medicine-stock'=>'Medicines','contact'=>'Contact'];
     echo '<nav id="site-menu" class="links" aria-label="Main navigation">';
     foreach ($items as $slug => $label) {
         $url = $slug ? aarogya_page_url($slug) : home_url('/');
